@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "author": "CAN Smart Cooling 4.0",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "normal",
+      "top": -125,
+      "left": 20,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rnormal",
+      "top": -65,
+      "left": 20,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "cooling",
+      "top": -125,
+      "left": 105,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rcooling",
+      "top": -65,
+      "left": 105,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alarm",
+      "top": -125,
+      "left": 190,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ralarm",
+      "top": -65,
+      "left": 190,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan",
+      "top": -125,
+      "left": 275,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rfan",
+      "top": -65,
+      "left": 275,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:5",
+      "rnormal:1",
+      "green",
+      []
+    ],
+    [
+      "rnormal:2",
+      "normal:A",
+      "green",
+      []
+    ],
+    [
+      "normal:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:6",
+      "rcooling:1",
+      "yellow",
+      []
+    ],
+    [
+      "rcooling:2",
+      "cooling:A",
+      "yellow",
+      []
+    ],
+    [
+      "cooling:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:7",
+      "ralarm:1",
+      "red",
+      []
+    ],
+    [
+      "ralarm:2",
+      "alarm:A",
+      "red",
+      []
+    ],
+    [
+      "alarm:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "rfan:1",
+      "blue",
+      []
+    ],
+    [
+      "rfan:2",
+      "fan:A",
+      "blue",
+      []
+    ],
+    [
+      "fan:C",
+      "uno:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}

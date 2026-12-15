@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "author": "CAN Smart Cooling 4.0",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp",
+      "top": -125,
+      "left": 0,
+      "attrs": {
+        "temperature": "25"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "loss",
+      "top": -125,
+      "left": 160,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "invalid",
+      "top": -125,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "txled",
+      "top": -75,
+      "left": 320,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rtx",
+      "top": -30,
+      "left": 320,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "bmp:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "bmp:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "bmp:SCL",
+      "uno:A5",
+      "blue",
+      []
+    ],
+    [
+      "loss:2",
+      "uno:2",
+      "green",
+      []
+    ],
+    [
+      "loss:3",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "invalid:2",
+      "uno:3",
+      "green",
+      []
+    ],
+    [
+      "invalid:3",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:5",
+      "rtx:1",
+      "green",
+      []
+    ],
+    [
+      "rtx:2",
+      "txled:A",
+      "green",
+      []
+    ],
+    [
+      "txled:C",
+      "uno:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
